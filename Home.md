@@ -244,3 +244,72 @@ namespace MyApplication
 }
 
 ```
+
+## 12. Зачем И Когда Использовать "Наследование"?
+
+- Это полезно для повторного использования кода: повторное использование полей и методов существующего класса при создании нового класса.
+
+Совет: также взгляните на следующую главу, полиморфизм, в которой используются унаследованные методы для выполнения различных задач.
+
+В C# можно наследовать поля и методы от одного класса к другому. Мы группируем "концепцию наследования" в две категории:
+
+Производный класс (дочерний) - класс, который наследуется от другого класса
+Базовый класс (родительский) - класс, наследуемый от
+Чтобы наследовать от класса, используйте символ:.
+
+В приведенном ниже примере класс Car (дочерний) наследует поля и методы от класса Vehicle (родительского):
+
+
+
+```
+> Vehicle.cs
+
+using System;
+
+namespace MyApplication
+{
+  class Vehicle  // Base class
+  {
+    public string brand = "Ford";  // Vehicle field
+    public void honk()             // Vehicle method 
+    {
+      Console.WriteLine("Tuut, tuut!");
+    }
+  }
+}
+
+---------------------
+> Car.cs
+
+using System;
+
+namespace MyApplication
+{
+  class Car : Vehicle  // Derived class
+  {
+    public string modelName = "Mustang";  // Car field
+  }
+}
+
+---------------------
+> Program.cs
+using System;
+
+namespace MyApplication
+{
+  class Program
+  { 
+    static void Main(string[] args)
+    {
+      // Create a myCar object
+      Car myCar = new Car();
+
+      // Call the honk() method (From the Vehicle class) on the myCar object
+      myCar.honk();
+
+      // Display the value of the brand field (from the Vehicle class) and the value of the modelName from the Car class
+      Console.WriteLine(myCar.brand + " " + myCar.modelName);
+    }
+  }
+}
+```
