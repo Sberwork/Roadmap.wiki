@@ -105,4 +105,6 @@ https://docs.microsoft.com/ru-ru/dotnet/standard/exceptions/
 
 В этом все дело —когда посылается сообщение, программист и не хочет знать, какой код выполняется; метод прорисовки с одинаковым успехом может применяться и к окружности, и к прямоугольнику, и к треугольнику, а объект выполнит верный код, зависящий от его характерного типа.
 
-## 10. Review the materials at https://www.w3schools.com/asp/ado_ref_command.asp
+## 10. https://www.w3schools.com/cs/cs_oop.asp
+
+Review the materials at https://www.w3schools.com/asp/ado_ref_command.asp
