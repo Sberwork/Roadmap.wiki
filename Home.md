@@ -130,7 +130,8 @@ Modifier	Description
 There's also two combinations: protected internal and private protected.
 
 > car.cs
-`using System;
+```
+using System;
 
 namespace MyApplication
 {
@@ -139,9 +140,9 @@ namespace MyApplication
     private string model = "Mustang";
   }
 }
-`
+```
 > program.cs
-`
+```
 using System;
 
 namespace MyApplication
@@ -155,4 +156,4 @@ namespace MyApplication
     }
   }
 }
-`
+```
