@@ -317,3 +317,174 @@ namespace MyApplication
 `_Tuut, tuut!_` 
 `_Ford Mustang_`
 ```
+
+## 13. Зачем и когда использовать понятия "наследование" и "полиморфизм"?
+
+- Это полезно для повторного использования кода: повторное использование полей и методов существующего класса при создании нового класса. 
+
+Compare these 2 examples: 
+```
+> Program.cs
+using System;
+
+namespace MyApplication
+{
+  class Animal  // Base class (parent) 
+  {
+    public void animalSound()
+    {
+      Console.WriteLine("The animal makes a sound");
+    }
+  }
+
+  class Pig : Animal  // Derived class (child) 
+  {
+    public void animalSound()
+    {
+      Console.WriteLine("The pig says: wee wee");
+    }
+  }
+
+  class Dog : Animal  // Derived class (child) 
+  {
+    public void animalSound()
+    {
+      Console.WriteLine("The dog says: bow wow");
+    }
+  }
+
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      Animal myAnimal = new Animal();  // Create a Animal object
+      Animal myPig = new Pig();  // Create a Pig object
+      Animal myDog = new Dog();  // Create a Dog object
+      
+      myAnimal.animalSound();
+      myPig.animalSound();
+      myDog.animalSound();
+    }
+  }
+}
+>> Result: 
+The animal makes a sound
+The animal makes a sound
+The animal makes a sound
+------------------
+
+ 
+
+using System;
+
+namespace MyApplication
+{
+  class Animal  // Base class (parent) 
+  {
+    public virtual void animalSound()
+    {
+      Console.WriteLine("The animal makes a sound");
+    }
+  }
+
+  class Pig : Animal  // Derived class (child) 
+  {
+    public override void animalSound()
+    {
+      Console.WriteLine("The pig says: wee wee");
+    }
+  }
+
+  class Dog : Animal  // Derived class (child) 
+  {
+    public override void animalSound()
+    {
+      Console.WriteLine("The dog says: bow wow");
+    }
+  }
+
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      Animal myAnimal = new Animal();  // Create a Animal object
+      Animal myPig = new Pig();  // Create a Pig object
+      Animal myDog = new Dog();  // Create a Dog object
+      
+      myAnimal.animalSound();
+      myPig.animalSound();
+      myDog.animalSound();
+    }
+  }
+}
+
+>> Result:
+The animal makes a sound
+The pig says: wee wee
+The dog says: bow wow
+```
+
+## 14. Зачем и когда использовать абстрактные классы и методы?
+
+Для достижения безопасности - скрыть определенные детали и показать только важные детали объекта.
+
+Примечание: абстракция также может быть достигнута с помощью интерфейсов, о которых вы узнаете больше в следующей главе.
+```
+abstract class Animal 
+{
+  public abstract void animalSound();
+  public void sleep() 
+  {
+    Console.WriteLine("Zzz");
+  }
+}
+ 
+ 
+`From the example above, it is not possible to create an object of the Animal class:`
+>> Result:
+`Animal myObj = new Animal(); // Will generate an error (Cannot create an instance of the abstract class or interface 'Animal')`
+``` 
+Чтобы получить доступ к абстрактному классу, он должен быть унаследован от другого класса. Давайте преобразуем класс животных, который мы использовали в главе полиморфизма, в абстрактный класс.
+```
+> Program.cs
+using System;
+
+namespace MyApplication
+{
+  // Abstract class
+  abstract class Animal
+  {
+    // Abstract method (does not have a body)
+    public abstract void animalSound();
+    // Regular method
+    public void sleep()
+    {
+      Console.WriteLine("Zzz");
+    }
+  }
+  
+  // Derived class (inherit from Animal)
+  class Pig : Animal
+  {
+    public override void animalSound()
+    {
+      // The body of animalSound() is provided here
+      Console.WriteLine("The pig says: wee wee");
+    }
+  }
+
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      Pig myPig = new Pig();  // Create a Pig object
+      myPig.animalSound();
+      myPig.sleep();
+    }
+  }
+}
+
+>>> Result:
+The pig says: wee wee
+Zzz
+```
