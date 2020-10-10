@@ -117,7 +117,22 @@ https://www.w3schools.com/cs/cs_oop.asp
 
 Review the materials at https://www.w3schools.com/asp/ado_ref_command.asp
 
-## 11. C# Access Modifiers
+## 11. C# Why Access Modifiers?
+
+To control the visibility of class members (the security level of each individual class and class member).
+
+To achieve "Encapsulation" - which is the process of making sure that "sensitive" data is hidden from users. This is done by declaring fields as private. You will learn more about this in the next chapter.
+
+Note: By default, all members of a class are private if you don't specify an access modifier:
+
+```
+Example
+class Car
+{
+  string model;  // private
+  string year;   // private
+}
+```
 
 C# has the following access modifiers:
 
@@ -161,3 +176,5 @@ namespace MyApplication
 _'Car.model' is inaccessible due to its protection level
 The field 'Car.model' is assigned but its value is never used_
 ***
+
+
