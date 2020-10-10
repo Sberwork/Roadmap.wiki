@@ -488,3 +488,166 @@ namespace MyApplication
 The pig says: wee wee
 Zzz
 ```
+
+## 15. Зачем И Когда Использовать Интерфейсы?
+1.  Для достижения безопасности - скрыть определенные детали и показать только важные детали объекта (интерфейса).
+
+2. C# не поддерживает "множественное наследование" (класс может наследовать только от одного базового класса). Однако это может быть достигнуто с помощью интерфейсов, поскольку класс может реализовать несколько интерфейсов. Примечание: чтобы реализовать несколько интерфейсов, разделите их запятой (см. пример ниже).
+
+Другой способ достижения абстракции в C# - это использование интерфейсов.
+
+Интерфейс-это полностью "абстрактный класс", который может содержать только абстрактные методы и свойства (с пустыми телами):
+
+```
+
+using System;
+
+namespace MyApplication
+{
+  interface IFirstInterface
+  {
+    void myMethod(); // interface method
+  }
+
+  interface ISecondInterface
+  {
+    void myOtherMethod(); // interface method
+  }
+
+  // Implement multiple interfaces
+  class DemoClass : IFirstInterface, ISecondInterface
+  {
+    public void myMethod()
+    {
+      Console.WriteLine("Some text..");
+    }
+    public void myOtherMethod()
+    {
+      Console.WriteLine("Some other text...");
+    }
+  }
+
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      DemoClass myObj = new DemoClass();
+      myObj.myMethod();
+      myObj.myOtherMethod();
+    }
+  }
+}
+
+>>Result:
+The pig says: wee wee
+```
+Примечания по интерфейсам:
+
+Как и абстрактные классы, интерфейсы не могут использоваться для создания объектов (в приведенном выше примере невозможно создать объект "IAnimal" в классе программы)
+Интерфейсные методы не имеют тела - тело предоставляется классом "implement
+При реализации интерфейса необходимо переопределить все его методы
+Интерфейсы могут содержать свойства и методы, но не поля/переменные
+Элементы интерфейса по умолчанию являются абстрактными и общедоступными
+Интерфейс не может содержать конструктор (так как он не может быть использован для создания объектов)
+
+## 16. Зачем И Когда Использовать Перечисления?
+
+Используйте перечисления, когда у вас есть значения, которые, как вы знаете, не изменятся, например, дни месяца, дни, цвета, колода карт и т. д.
+
+Перечисления C# 
+Перечисление-это специальный "класс", представляющий группу констант (неизменяемых/доступных только для чтения переменных).
+
+Чтобы создать перечисление, используйте ключевое слово enum (вместо class или interface) и разделите элементы перечисления запятой:
+
+Enum-это сокращение от "перечислений", что означает "специально перечисленные".
+
+```
+Program.cs 
+
+using System;
+
+namespace MyApplication
+{
+  class Program
+  {
+    enum Months
+    {
+      January,    // 0
+      February,   // 1
+      March,      // 2
+      April,      // 3
+      May,        // 4
+      June,       // 5
+      July        // 6
+    }
+    static void Main(string[] args)
+    {
+      int myNum = (int) Months.April;
+      Console.WriteLine(myNum);
+    }
+  }
+}
+
+> Result:
+3
+```
+
+## 16. Файлы C#
+
+[Работа с файлами](https://docs.microsoft.com/en-us/dotnet/api/system.io.file?view=netframework-4.8)
+
+Класс файла из системы.Пространство имен IO, позволяющее нам работать с файлами:
+
+```
+Program.cs 
+
+using System;
+using System.IO;  // include the System.IO namespace
+
+namespace MyApplication
+{
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      string writeText = "Hello World!";  // Create a text string
+      File.WriteAllText("filename.txt", writeText);  // Create a file and write the contents of writeText to it
+
+      string readText = File.ReadAllText("filename.txt"); // Read the contents of the file
+      Console.WriteLine(readText); // Output the content
+    }
+  }
+}
+>> Result: Result:
+Hello World!
+```
+
+## 17. Исключения C# - Try..Catch
+
+```
+Result Size: 1294 x 1125
+Program.cs 
+
+using System;
+
+namespace MyApplication
+{
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      try
+      {
+        int[] myNumbers = {1, 2, 3};
+        Console.WriteLine(myNumbers[10]);
+      }
+      catch (Exception e)
+      {
+        Console.WriteLine(e.Message);
+      }    
+    }
+  }
+}
+>> Result:
+Index was outside the bounds of the array.
+```
