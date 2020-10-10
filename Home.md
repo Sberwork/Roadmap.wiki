@@ -157,3 +157,7 @@ namespace MyApplication
   }
 }
 ```
+
+_'Car.model' is inaccessible due to its protection level
+The field 'Car.model' is assigned but its value is never used_
+***
