@@ -105,6 +105,14 @@ https://docs.microsoft.com/ru-ru/dotnet/standard/exceptions/
 
 В этом все дело —когда посылается сообщение, программист и не хочет знать, какой код выполняется; метод прорисовки с одинаковым успехом может применяться и к окружности, и к прямоугольнику, и к треугольнику, а объект выполнит верный код, зависящий от его характерного типа.
 
-## 10. https://www.w3schools.com/cs/cs_oop.asp
+## 10. Why did we declare the method as public, and not static, like in the examples from the C# Methods Chapter?
+
+The reason is simple: a static method can be accessed without creating an object of the class, while public methods can only be accessed by objects.
+
+Почему мы объявили метод public , а не статичным, как в примерах из главы методы C#?
+
+Причина проста: статический метод может быть доступен без создания объекта класса, в то время как public методы могут быть доступны только объектам.
+
+https://www.w3schools.com/cs/cs_oop.asp
 
 Review the materials at https://www.w3schools.com/asp/ado_ref_command.asp
