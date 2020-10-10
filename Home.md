@@ -128,3 +128,31 @@ Modifier	Description
 * - protected	The code is accessible within the same class, or in a class that is inherited from that class. You will learn more about inheritance in a later chapter
 * - internal	The code is only accessible within its own assembly, but not from another assembly. You will learn more about this in a later chapter
 There's also two combinations: protected internal and private protected.
+
+> car.cs
+`using System;
+
+namespace MyApplication
+{
+  class Car
+  {
+    private string model = "Mustang";
+  }
+}
+`
+> program.cs
+`
+using System;
+
+namespace MyApplication
+{
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      Car myObj = new Car();
+      Console.WriteLine(myObj.model);
+    }
+  }
+}
+`
