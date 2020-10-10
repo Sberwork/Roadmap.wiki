@@ -179,6 +179,12 @@ The field 'Car.model' is assigned but its value is never used_
 
 ## 12. Why Encapsulation?
 
+Смысл инкапсуляции заключается в том, чтобы убедиться, что "конфиденциальные" данные скрыты от пользователей. 
+Чтобы достичь этого, вы должны:
+
+* объявите поля/переменные как private-частные
+* предоставьте public-публичные методы get и set через свойства для доступа и обновления значения private field - частного поля
+
 Better control of class members (reduce the possibility of yourself (or others) to mess up the code)
 
 Fields can be made read-only (if you only use the get method), or write-only (if you only use the set method)
@@ -186,3 +192,55 @@ Fields can be made read-only (if you only use the get method), or write-only (if
 Flexible: the programmer can change one part of the code without affecting other parts
 
 Increased security of data
+
+> Person.cs
+
+```
+using System;
+
+namespace MyApplication
+{
+  class Person
+  {
+    private string name;  // field
+    public string Name    // property
+    {
+      get { return name; }
+      set { name = value; }
+    }  
+  }
+}
+---------------------------
+using System;
+
+namespace MyApplication
+{
+  class Person
+  {
+    public string Name    // property
+    { get; set; }  
+  }
+}
+---------------------------
+```
+
+> program.cs
+```
+
+using System;
+
+namespace MyApplication
+{
+  class Program
+  {
+  
+    static void Main(string[] args)
+    {
+      Person myObj = new Person();
+      myObj.Name = "Liam";
+      Console.WriteLine(myObj.Name);
+    }
+  }
+}
+
+```
