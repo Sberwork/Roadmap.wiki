@@ -766,3 +766,7 @@ https://metanit.com/sharp/patterns/2.3.php
 Когда надо динамически добавлять к объекту новые функциональные возможности. При этом данные возможности могут быть сняты с объекта.
 
 https://metanit.com/sharp/patterns/4.1.php
+
+## 22. Which resource is best to understand the patterns visually and by tests?
+
+http://www.w3sdesign.com/#gf
