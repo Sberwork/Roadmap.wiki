@@ -769,4 +769,10 @@ https://metanit.com/sharp/patterns/4.1.php
 
 ## 22. Which resource is best to understand the patterns visually and by tests?
 
+https://refactoring.guru/ru/design-patterns/singleton/csharp/example#example-0--Program-cs
+
+https://github.com/RefactoringGuru/design-patterns-csharp/blob/master/Singleton.Conceptual/ThreadSafe/Program.cs
+
+https://www.onlinegdb.com/online_c_compiler
+
 http://www.w3sdesign.com/#gf
