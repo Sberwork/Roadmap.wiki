@@ -786,3 +786,49 @@ https://vscode.ru/prog-lessons/kalkulyator-na-c-sharp-oop.html
 http://evilcoderr.blogspot.com/2013/03/command-c.html
 
 http://sources.codenet.ru/download/5201/4753_Calculator_v_1_0.html
+
+
+## 24. Вопрос 1
+Вопрос 1
+`Какие преобразования типов НЕ выполняются автоматически (возможно, несколько вариантов):`
+
+`Из int в short`
+
+`Из short в int`
+
+`Из bool в string`
+
+`Из byte в float`
+
+***
+
+> Ответ
+> Автоматически не выполняются следующие преобразования:
+
+> Из int в short
+
+> Из bool в string
+***
+```
+C# Type Casting
+Type casting is when you assign a value of one data type to another type.
+
+In C#, there are two types of casting:
+
+Implicit Casting (automatically) - converting a smaller type to a larger type size
+char -> int -> long -> float -> double -> String -> Boolean
+
+Explicit Casting (manually) - converting a larger type to a smaller size type
+Boolean (true or false) -> String (collection of characters) -> double -> float -> long -> int -> char
+```
+
+## 25. Вопрос 2
+Для чего нужен оператор checked?
+
+> Ответ
+> При применении к операции преобразования типов оператор checked позволяет сгенерировать исключение при переполнении разрядности типа.
+
+> Ответ
+> Ключевое слово checked используется для явного включения проверки переполнения при выполнении арифметических операций и преобразований с данными целого типа.
+> При применении к операции преобразования типов оператор checked позволяет сгенерировать исключение при переполнении разрядности типа.
+> https://docs.microsoft.com/ru-ru/dotnet/csharp/language-reference/keywords/checked
