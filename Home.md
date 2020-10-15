@@ -785,3 +785,4 @@ https://vscode.ru/prog-lessons/kalkulyator-na-c-sharp-oop.html
 
 http://evilcoderr.blogspot.com/2013/03/command-c.html
 
+http://sources.codenet.ru/download/5201/4753_Calculator_v_1_0.html
