@@ -776,3 +776,12 @@ https://github.com/RefactoringGuru/design-patterns-csharp/blob/master/Singleton.
 https://www.onlinegdb.com/online_c_compiler
 
 http://www.w3sdesign.com/#gf
+
+## 23. Write simple calculator app using Class in c# and explain step by step.
+
+https://docs.microsoft.com/ru-ru/visualstudio/get-started/csharp/tutorial-console?view=vs-2019
+
+https://vscode.ru/prog-lessons/kalkulyator-na-c-sharp-oop.html
+
+http://evilcoderr.blogspot.com/2013/03/command-c.html
+
